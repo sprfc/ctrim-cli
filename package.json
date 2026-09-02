@@ -1,0 +1,17 @@
+{
+  "name": "ctrim-cli",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Trim conversation JSON to a token ceiling by dropping oldest turns.",
+  "author": "sprfc",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.6"
+  },
+  "scripts": {
+    "start": "node --experimental-strip-types src/cli.ts",
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "check": "node --experimental-strip-types --check src/cli.ts && node --experimental-strip-types --check src/trim.ts"
+  }
+}
