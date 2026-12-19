@@ -49,3 +49,9 @@ test('trim keeps the final message when the ceiling is tight', () => {
   assert.equal(result.conversation.messages.length, 2);
   assert.equal(result.tokens, conversationTokens(result.conversation.messages));
 });
+
+test('empty history is already under the ceiling', () => {
+  const result = trimConversation({ messages: [] }, 10);
+  assert.equal(result.removed, 0);
+  assert.equal(result.underCeiling, true);
+});
